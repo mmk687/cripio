@@ -140,9 +140,7 @@ func (c *cip) poll(q string, total int, taskID string) (string, error) {
 		var d struct {
 			Complete bool   `json:"complete"`
 			Link     string `json:"download_link"`
-			Progress struct {
-				Pct int `json:"percent"`
-			} `json:"progress"`
+			Progress int 'json:"progress"'
 		}
 		if err := json.Unmarshal(r.Data, &d); err != nil {
 			return "", err
